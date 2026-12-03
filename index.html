@@ -1,6 +1,42 @@
 <!DOCTYPE html>
 <html lang="ja"><head><title>Naniwo 座席予約</title><meta name="referrer" content="no-referrer"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>
 :root{font-family:system-ui,-apple-system,"Yu Gothic",sans-serif;color:#193044;background:#f4f6f8;font-size:16px}*{box-sizing:border-box}body{margin:0}header{background:#18354a;color:#fff;padding:28px 20px}header>div,main{max-width:1080px;margin:auto}header small{letter-spacing:.14em;color:#d5e2e8}h1{font-size:clamp(22px,4vw,34px);line-height:1.35;margin:10px 0}header p{margin:8px 0;color:#e0e8ed}main{padding:18px 12px 50px}.panel{background:#fff;border:1px solid #dce4e9;border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 3px 12px #19304408}h2{font-size:20px;margin:0 0 12px}p{line-height:1.65}button{font:inherit;cursor:pointer}button:disabled{cursor:not-allowed}button.primary{background:#18354a;color:white;border:0;padding:14px 22px;border-radius:8px;font-weight:700;width:100%}button.primary:disabled{opacity:.45}button.secondary{background:white;border:1px solid #9aabb8;border-radius:7px;padding:8px 12px;color:#193044}.bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.pill{background:#e5f4eb;color:#195d3c;padding:6px 12px;border-radius:20px;font-size:14px;font-weight:700}.closed{background:#f8eadc;color:#80501b}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin:12px 0}.legend span{display:flex;align-items:center;gap:5px}.swatch{width:17px;height:17px;border-radius:4px;border:1px solid #b9c6cc}.free{background:#e1f2e9;color:#174c36;border-color:#89bca2!important}.booked{background:#d4dbe0;color:#687681}.blocked{background:#a4aeb8;color:#fff}.closedSeat{background:#eef1f3;color:#89949e}.selected{background:#2266a0!important;border-color:#2266a0!important;color:white!important}.mapScroll{overflow:auto;border:1px solid #dce4e9;border-radius:10px;background:#fcfdfe;padding:12px;max-height:65vh;overscroll-behavior:contain}.map{width:1000px;margin:auto}.stage{margin:8px auto 20px;width:72%;border:1px solid #9eafb9;border-radius:45% 45% 12px 12px/35% 35% 12px 12px;background:#e8edf0;text-align:center;padding:20px;font-weight:700;letter-spacing:.2em}.seatrow{display:flex;align-items:center;gap:6px;justify-content:center;margin:4px 0;min-height:29px}.rowlabel{width:40px;text-align:center;font-size:12px;font-weight:700;flex:none}.group{display:flex;gap:3px;justify-content:center;min-width:0}.seat{width:20px;height:25px;flex:none;border:1px solid #c0cbd2;border-radius:4px;padding:0;font-size:10px;line-height:1;touch-action:manipulation}.sp{width:20px;height:25px;flex:none}.aisle{margin:15px;text-align:center;font-size:12px;color:#687681;border-block:1px dashed #c9d1d7;padding:8px}.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.listSeat{min-width:44px;min-height:42px;padding:8px;border:1px solid #aebcc5;border-radius:7px;font-size:14px}.listWrap{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}label{display:block;font-weight:600;margin:15px 0 6px}input[type=text],input[type=email],select{font:inherit;border:1px solid #aebcc5;border-radius:8px;padding:11px;width:100%;background:white}select{width:auto}input[type=checkbox]{width:18px;height:18px;margin-right:7px}.check{display:flex;align-items:flex-start;font-weight:400}.hint{color:#627381;font-size:13px}.error{color:#9b2b28;background:#fff0ee;padding:12px;border-radius:8px;white-space:pre-wrap}.success{background:#e7f3eb;padding:16px;border-radius:8px}.big{font-size:26px;font-weight:750;line-height:1.5}.hidden{display:none!important}.trap{position:absolute;left:-10000px}.demo{background:#fff0c7;color:#654610;font-weight:700;text-align:center;padding:8px}.sticky{position:sticky;bottom:0;z-index:5;background:#fff;padding:10px 14px;border:1px solid #dce4e9;border-radius:10px;box-shadow:0 -3px 12px #19304412}.sticky .bar{gap:5px}footer{color:#687681;text-align:center;font-size:12px;padding:10px}@media(min-width:900px){.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;align-items:start}.sticky{position:static}.side{position:sticky;top:10px}}@media print{header,.layout,.demo,footer,.noPrint{display:none!important}body{background:white}.panel{border:none;box-shadow:none}}
+
+/* Naniwo official website — color theme only */
+:root {
+  --nwo-navy: #031121;
+  --nwo-gold: #FDDB02;
+  --nwo-gold-dark: #806E11;
+  background: var(--nwo-navy);
+}
+header {
+  background: var(--nwo-navy);
+  border-bottom: 1px solid var(--nwo-gold-dark);
+}
+header small { color: var(--nwo-gold); }
+header h1 { color: #F9F5E8; }
+button.primary {
+  background: var(--nwo-gold);
+  color: var(--nwo-navy);
+}
+button.primary:disabled {
+  background: #E1E5E9;
+  color: #52606D;
+  opacity: 1;
+}
+button.secondary {
+  border-color: var(--nwo-gold-dark);
+  color: var(--nwo-navy);
+}
+.selected {
+  background: var(--nwo-gold) !important;
+  border-color: var(--nwo-gold-dark) !important;
+  color: var(--nwo-navy) !important;
+}
+footer { color: #D5E2E8; }
+@media print {
+  :root { background: #fff; }
+}
 </style></head><body>
 <header><div><small>NANIWO WIND ORCHESTRA</small><h1 id="title">演奏会 座席予約</h1><p id="date"></p><p id="venue">神奈川県立音楽堂　｜　入場無料・全席指定</p></div></header>
 <main><div id="loading" class="panel" role="status">座席情報を取得しています…</div><div id="fatal" class="panel error hidden" role="alert"></div>
