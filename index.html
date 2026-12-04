@@ -37,6 +37,69 @@ footer { color: #D5E2E8; }
 @media print {
   :root { background: #fff; }
 }
+
+/* Official goods — reservation confirmation only */
+.goodsNotice {
+  margin-top: 26px;
+  padding: clamp(20px, 4vw, 32px) 16px;
+  background: var(--nwo-navy);
+  color: #F9F5E8;
+  border: 1px solid var(--nwo-gold-dark);
+  border-radius: 12px;
+  text-align: center;
+}
+.goodsNotice h3 {
+  margin: 0 0 14px;
+  color: var(--nwo-gold);
+  font-size: clamp(18px, 3vw, 22px);
+  line-height: 1.5;
+}
+.goodsNotice .goodsLead {
+  margin: 0 0 14px;
+  font-size: clamp(16px, 2.5vw, 19px);
+  font-weight: 700;
+}
+.goodsNotice .goodsCopy {
+  margin: 0 auto 20px;
+  max-width: 36em;
+  font-size: 14px;
+  line-height: 1.85;
+}
+.goodsNotice .goodsLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 360px;
+  min-height: 48px;
+  padding: 12px 16px;
+  background: var(--nwo-gold);
+  color: var(--nwo-navy);
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.goodsNotice .goodsLink:hover { background: #F9E46C; }
+.goodsNotice .goodsLink:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+.goodsNotice .goodsActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.goodsNotice .goodsActions .goodsLink { flex: 1 1 240px; min-width: 0; }
+.goodsNotice .goodsInfo {
+  background: transparent;
+  color: var(--nwo-gold);
+  border: 1px solid var(--nwo-gold);
+}
+.goodsNotice .goodsInfo:hover { background: #172638; }
+@media (max-width: 600px) {
+  .goodsNotice .goodsActions .goodsLink { flex-basis: 100%; }
+}
+.goodsNotice .goodsNote { margin: 14px 0 0; font-size: 12px; color: #D5E2E8; }
 </style></head><body>
 <header><div><small>NANIWO WIND ORCHESTRA</small><h1 id="title">演奏会 座席予約</h1><p id="date"></p><p id="venue">神奈川県立音楽堂　｜　入場無料・全席指定</p></div></header>
 <main><div id="loading" class="panel" role="status">座席情報を取得しています…</div><div id="fatal" class="panel error hidden" role="alert"></div>
@@ -47,7 +110,18 @@ footer { color: #D5E2E8; }
 <p class="hint">座席配置は公式図の列・番号と通路区分を反映した簡略表示です。<a href="https://www.kanagawa-ongakudo.com/assets/pdf/ongakudo_seatinglist.pdf" target="_blank" rel="noopener noreferrer">会場公式座席図</a></p></section>
 <aside class="side"><section class="panel"><h2>2. 予約情報</h2><div class="sticky"><div class="bar"><strong id="count">0席</strong><button id="clear" type="button" class="secondary">選択解除</button></div><div id="chosen" aria-live="polite" class="hint">座席を選択してください。</div></div>
 <form id="form"><label for="name">お名前</label><input id="name" type="text" required maxlength="80" autocomplete="name"><label for="email">メールアドレス</label><input id="email" type="email" required maxlength="254" autocomplete="email"><label for="email2">メールアドレス（確認）</label><input id="email2" type="email" required maxlength="254" autocomplete="off"><div class="trap" aria-hidden="true"><label>入力不要<input id="trap" type="text" tabindex="-1" autocomplete="off"></label></div><p class="hint" id="notice"></p><p class="hint" id="privacy"></p><label class="check"><input id="agree" type="checkbox" required>注意事項と個人情報の利用目的を確認しました。</label><div id="error" class="error hidden" role="alert"></div><button id="submit" class="primary" type="submit" disabled>予約を確定する</button><p class="hint">選択時点では予約は確定しません。確定後の変更・取消は事務局へお問い合わせください。</p></form></section></aside></div></section>
-<section id="receipt" class="panel hidden" aria-live="polite"><h2>ご予約が確定しました</h2><p id="receiptEvent"></p><div class="success"><span class="hint">予約座席</span><div id="receiptSeats" class="big"></div><p>予約番号：<strong id="receiptOrder"></strong></p><p id="receiptMail"></p></div><p>この画面をスクリーンショットで保存するか、印刷してください。当日は予約完了メール等で座席番号をご提示ください。</p><button class="secondary noPrint" onclick="window.print()">印刷する</button></section>
+<section id="receipt" class="panel hidden" aria-live="polite"><h2>ご予約が確定しました</h2><p id="receiptEvent"></p><div class="success"><span class="hint">予約座席</span><div id="receiptSeats" class="big"></div><p>予約番号：<strong id="receiptOrder"></strong></p><p id="receiptMail"></p></div><p>この画面をスクリーンショットで保存するか、印刷してください。当日は予約完了メール等で座席番号をご提示ください。</p><button class="secondary noPrint" onclick="window.print()">印刷する</button>
+<div class="goodsNotice noPrint" aria-labelledby="goodsTitle">
+  <h3 id="goodsTitle">NANIWOオフィシャルグッズのご案内</h3>
+  <p class="goodsLead">皆さまからのご支援が、活動の原動力になります。</p>
+  <p class="goodsCopy">普段使いしやすい、さりげないデザインのグッズをつくりました。<br>
+    お気に入りのアイテムを通じて、私たちの活動を応援していただけましたら幸いです。</p>
+  <div class="goodsActions">
+    <a class="goodsLink goodsStore" href="https://suzuri.jp/NaniwoWindOrchestra" target="_blank" rel="noopener noreferrer">公式ストア（SUZURI） <span aria-hidden="true">↗</span></a>
+  </div>
+  <p class="goodsNote">※演奏会当日の会場での販売はございません。</p>
+</div>
+</section>
 <footer id="contact"></footer></main>
 <script>
 'use strict';const $=id=>document.getElementById(id);let state=null,selected=new Set(),request=null,busy=false,listMode=false,uncertain=false;let loading=false, completed=false;
@@ -115,4 +189,3 @@ $('form').onsubmit=async e=>{
 window.addEventListener('beforeunload',e=>{if(busy||uncertain){e.preventDefault();e.returnValue='';}});
 load();
 </script></body></html>
-
